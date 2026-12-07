@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d3a">
+<title>聖誕快樂 🎄</title>
+<style>
+  :root{
+    --w:min(86vw, 380px);
+    --h:calc(var(--w) * 1.4);
+    --red:#b3122a;
+    --gold:#f5d countdown;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 20%,#1c3d73,#0b1d3a 70%);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    overflow:hidden;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .stage{perspective:1400px;-webkit-perspective:1400px}
+  .card{
+    position:relative;width:var(--w);height:var(--h);
+    cursor:pointer;touch-action:manipulation;outline:none;
+    transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  }
+  .page{
+    position:absolute;inset:0;border-radius:6px 14px 14px 6px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    overflow:hidden;
+  }
+
+  /* 內頁 */
+  .inside{
+    background:#fffaf0 center/cover no-repeat;
+    /* 內頁背景圖:取消下行註解 */
+    /* background-image:url("images/inside.jpg"); */
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:8%;color:#3a2a1a;
+  }
+  .inside h1{margin:0 0 .5em;font-size:clamp(22px,7vw,30px);color:var(--red)}
+  .inside p{margin:0;font-size:clamp(15px,4.5vw,18px);line-height:1.8;white-space:pre-line}
+  .inside .sign{margin-top:1.2em;font-style:italic;color:#7a5c3a}
+
+  /* 封面 */
+  .cover{
+    z-index:2;
+    transform-origin:left center;-webkit-transform-origin:left center;
+    transition:transform 1.2s cubic-bezier(.4,.1,.2,1);
+    -webkit-transition:-webkit-transform 1.2s cubic-bezier(.4,.1,.2,1);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:linear-gradient(145deg,#c8142f,#8a0c20);
+    background-size:cover;background-position:center;
+    /* 封面圖片:取消下行註解 */
+    /* background-image:url("images/cover.jpg"); */
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:8%;
+  }
+  .cover h2{margin:0;font-size:clamp(26px,8vw,36px);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .cover .hint{margin-top:1.2em;font-size:14px;opacity:.9;animation:pulse 1.8s infinite}
+  .card.open .cover{
+    transform:rotateY(-180deg);-webkit-transform:rotateY(-180deg);
+    pointer-events:none;
+  }
+  @keyframes pulse{50%{opacity:.35}}
+
+  /* 音樂掣 */
+  #musicBtn{
+    position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));
+    width:44px;height:44px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.18);color:#fff;font-size:20px;
+    display:none;align-items:center;justify-content:center;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    touch-action:manipulation;cursor:pointer;z-index:10;
+  }
+  #musicBtn.show{display:flex}
+
+  /* 雪花 */
+  .snow{position:fixed;top:-10px;color:#fff;opacity:.8;pointer-events:none;
+    animation:fall linear infinite;z-index:0;user-select:none}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .snow{display:none}
+    .cover{transition-duration:.01s}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="撳一下打開聖誕咭" aria-expanded="false">
+    <!-- 內頁:內容之後再換 -->
+    <div class="page inside">
+      <h1>Merry Christmas!</h1>
+      <p>在這裡放內頁祝福語。
+可以分多行寫。</p>
+      <div class="sign">— 你的名字</div>
+    </div>
+    <!-- 封面:內容之後再換 -->
+    <div class="page cover">
+      <h2>🎄 聖誕快樂 🎄</h2>
+      <div class="hint">輕觸打開</div>
+    </div>
+  </div>
+</div>
+
+<button id="musicBtn" aria-label="開關音樂">🔊</button>
+
+<audio id="bgm" src="music/song.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+(function(){
+  var card = document.getElementById('card');
+  var bgm  = document.getElementById('bgm');
+  var btn  = document.getElementById('musicBtn');
+  var musicOn = true;
+
+  function playMusic(){
+    if(!musicOn) return;
+    var p = bgm.play();
+    if(p && p.catch){ p.catch(function(e){ console.log('play blocked:', e); }); }
+  }
+
+  function toggleCard(){
+    var open = card.classList.toggle('open');
+    card.setAttribute('aria-expanded', open);
+    if(open){
+      btn.classList.add('show');
+      playMusic();
+    }else{
+      bgm.pause();
+      btn.classList.remove('show');
+    }
+  }
+
+  card.addEventListener('click', toggleCard);
+  card.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleCard(); }
+  });
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    musicOn = !musicOn;
+    if(musicOn){ btn.textContent = '🔊'; bgm.play(); }
+    else{ btn.textContent = '🔇'; bgm.pause(); }
+  });
+
+  // iPhone 切去其他 app / 返回時處理
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ bgm.pause(); }
+    else if(card.classList.contains('open') && musicOn){ bgm.play().catch(function(){}); }
+  });
+
+  // 雪花
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var flakes = ['❄','❅','❆'];
+    for(var i=0;i<24;i++){
+      var s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = flakes[i % 3];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = (10 + Math.random()*14) + 'px';
+      s.style.animationDuration = (8 + Math.random()*10) + 's';
+      s.style.animationDelay = (-Math.random()*15) + 's';
+      document.body.appendChild(s);
+    }
+  }
+})();
+</script>
+</body>
+</html>
