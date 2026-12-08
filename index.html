@@ -10,7 +10,7 @@
     --w:min(86vw, 380px);
     --h:calc(var(--w) * 1.4);
     --red:#b3122a;
-    --gold:#f5d countdown;
+    --gold:#f5d;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0}
@@ -23,7 +23,7 @@
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 
-  .stage{perspective:1400px;-webkit-perspective:1400px}
+  .stage{position: relative;perspective:1400px;-webkit-perspective:1400px}
   .card{
     position:relative;width:var(--w);height:var(--h);
     cursor:pointer;touch-action:manipulation;outline:none;
@@ -61,7 +61,35 @@
     color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:8%;
   }
-  .cover h2{margin:0;font-size:clamp(26px,8vw,36px);text-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+  .outside-hint {
+    position: absolute;
+    top: -62px;               /* 放在卡片上方 42px 處（如果想放卡片下方，改成 bottom: -42px; 並把 top 刪掉） */
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg); /* 水平置中 + 微微俏皮傾斜 -5 度 */
+    color: #ffd700;           /* 亮金色（在深藍夜空背景下非常顯眼） */
+    font-size: clamp(26px, 5vw, 26px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;      /* 確保文字不會自動換行 */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    pointer-events: none;     /* 避免擋住點擊 */
+    transition: opacity 0.4s ease; /* 淡出動畫 */
+    animation: floatHint 1.6s ease-in-out infinite; /* 上下輕微跳動吸引注意 */
+  }
+
+    /* 當卡片打開時，讓提示文字淡出隱藏 */
+  .outside-hint.hide {
+    opacity: 0;
+  }
+
+    /* 上下輕微浮動動畫 */
+  @keyframes floatHint {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+    50% { transform: translateX(-50%) translateY(-6px) rotate(-5deg); }
+  }
+
+  /*.cover h2{margin:0;margin-bottom: 390px;color: #ff0000;transform: translateX(-120px) rotate(-20deg);font-size:clamp(18px,8vw,26px);text-shadow:0 2px 6px rgba(0,0,0,.4)} */
   .cover .hint{margin-top:1.2em;font-size:14px;opacity:.9;animation:pulse 1.8s infinite}
   .card.open .cover{
     transform:rotateY(-180deg);-webkit-transform:rotateY(-180deg);
@@ -93,6 +121,7 @@
 <body>
 
 <div class="stage">
+  <div class="outside-hint" id="outsideHint">Click it~ 👇</div>
   <div class="card" id="card" role="button" tabindex="0" aria-label="撳一下打開聖誕咭" aria-expanded="false">
     <!-- 內頁:內容之後再換 -->
     <div class="page inside">
@@ -103,7 +132,6 @@
     </div>
     <!-- 封面:內容之後再換 -->
     <div class="page cover">
-      <h2>🎄 聖誕快樂 🎄</h2>
       <div class="hint">輕觸打開</div>
     </div>
   </div>
