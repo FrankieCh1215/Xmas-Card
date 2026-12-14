@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#0b1d3a">
 <title> 🎄</title>
 <style>
+  @font-face{
+  font-family:"Akbar";
+  src:url("fonts/akbar.ttf") format("truetype");
+  font-display:swap;
+}
   :root{
     --w:min(86vw, 380px);
     --h:calc(var(--w) * 1.4);
@@ -37,16 +42,39 @@
 
   /* 內頁 */
   .inside{
-    background:#fffaf0 center/cover no-repeat;
-    /* 內頁背景圖:取消下行註解 */
-    background-image:url("images/inside1.jpeg");
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:8%;color:#3a2a1a;
-  }
-  .inside h1{margin:0 0 .5em;font-size:clamp(22px,7vw,30px);color:var(--red)}
-  .inside p{margin:0;font-size:clamp(15px,4.5vw,18px);line-height:1.8;white-space:pre-line}
-  .inside .sign{margin-top:1.2em;font-style:italic;color:#7a5c3a}
-
+  background:#fffaf0 center/cover no-repeat;
+  background-image:url("images/inside.jpeg");
+  display:flex;flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  text-align:left;
+  padding:32% 9% 8%;
+  color:#3a2a1a;
+  font-family:"Akbar",cursive;
+}
+.inside h1{
+  margin:8% 0 .6em;
+  font-family:"Akbar",cursive;
+  font-size:clamp(24px,7.5vw,32px);
+  color:var(--red);
+  text-align:center;
+}
+.inside p{
+  margin:0;
+  font-family:"Akbar",cursive;
+  font-size:clamp(16px,4.8vw,20px);
+  line-height:1.7;
+  white-space:pre-line;
+  text-align:left;
+}
+.inside .sign{
+  margin-top:1.4em;
+  font-family:"Akbar",cursive;
+  font-style:normal;
+  font-size:clamp(18px,5.5vw,24px);
+  color:#7a5c3a;
+  text-align:right;
+}
   /* 封面 */
   .cover{
     z-index:2;
@@ -125,13 +153,12 @@
   <div class="card" id="card" role="button" tabindex="0" aria-label="撳一下打開聖誕咭" aria-expanded="false">
     <!-- 內頁:內容之後再換 -->
     <div class="page inside">
-      <h1> </h1>
-      <p> 
-
-
-
+      <h1>Merry Christmas</h1>
+      <p>Hey Rain
+        I think one of my favourite part of 2026 was meeting you.
+        Hope you have a warm and cosy holiday.
       </p>
-      <div class="sign"></div>
+      <div class="sign">Frankie</div>
     </div>
     <!-- 封面:內容之後再換 -->
     <div class="page cover">
