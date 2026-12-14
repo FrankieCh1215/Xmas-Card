@@ -16,7 +16,7 @@
   background:
     linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.07) 100%),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  opacity:.55;
+  opacity:0.55;
   mix-blend-mode:multiply;
 }
 
@@ -128,21 +128,21 @@
   font-size:clamp(24px,6vw,24px);
   color:#7a5c3a;
   text-align:left;
-  margin:0 0 .2em;
+  margin:0 0 .0em;
 }
 .inside p{
   margin:0;
   font-family:"Akbar",cursive;
-  font-size:clamp(16px,4.8vw,16px);
+  font-size:clamp(18px,4.8vw,18px);
   line-height:1.4;
   white-space:pre-line;
   text-align:left;
 }
 .inside .sign{
-  margin-top:1.4em;
+  margin-top:0.8em;
   font-family:"Akbar",cursive;
   font-style:normal;
-  font-size:clamp(18px,5.5vw,24px);
+  font-size:clamp(24px,6vw,24px);
   color:#7a5c3a;
   text-align:right;
 }
@@ -190,7 +190,7 @@
   
   @keyframes pulse{50%{opacity:.35}}
 
-  /* 音樂掣 */
+  /* 音樂掣 
   #musicBtn{
     position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));
     width:44px;height:44px;border-radius:50%;border:0;
@@ -199,7 +199,7 @@
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     touch-action:manipulation;cursor:pointer;z-index:10;
   }
-  #musicBtn.show{display:flex}
+  #musicBtn.show{display:flex}*/
 
   /* 雪花 */
   .snow{position:fixed;top:-10px;color:#fff;opacity:.8;pointer-events:none;
@@ -233,33 +233,16 @@
   </div>
 </div>
 
-<button id="musicBtn" aria-label="開關音樂">🔊</button>
-
-<audio id="bgm" src="music/song.mp3" loop preload="auto" playsinline></audio>
-
+ 
 <script>
 (function(){
   var card = document.getElementById('card');
-  var bgm  = document.getElementById('bgm');
-  var btn  = document.getElementById('musicBtn');
-  var musicOn = true;
-
-  function playMusic(){
-    if(!musicOn) return;
-    var p = bgm.play();
-    if(p && p.catch){ p.catch(function(e){ console.log('play blocked:', e); }); }
-  }
+  var hint = document.getElementById('outsideHint');
 
   function toggleCard(){
     var open = card.classList.toggle('open');
     card.setAttribute('aria-expanded', open);
-    if(open){
-      btn.classList.add('show');
-      playMusic();
-    }else{
-      bgm.pause();
-      btn.classList.remove('show');
-    }
+    if(hint){ hint.classList.toggle('hide', open); }
   }
 
   card.addEventListener('click', toggleCard);
@@ -267,42 +250,24 @@
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleCard(); }
   });
 
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    musicOn = !musicOn;
-    if(musicOn){ btn.textContent = '🔊'; bgm.play(); }
-    else{ btn.textContent = '🔇'; bgm.pause(); }
-  });
-
-  // iPhone 切去其他 app / 返回時處理
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ bgm.pause(); }
-    else if(card.classList.contains('open') && musicOn){ bgm.play().catch(function(){}); }
-  });
-
-  // 雪花(有景深:細片慢、淡;大片快、清晰)
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var flakes = ['❄','❅','❆'];
-  var COUNT = 18;
-  for(var i=0;i<COUNT;i++){
-    var s = document.createElement('div');
-    s.className = 'snow';
-    s.textContent = flakes[i % 3];
-
-    var depth = Math.random();                 // 0 = 遠,1 = 近
-    var size  = 8 + depth * 16;                // 8px ~ 24px
-    var dur   = 20 - depth * 12;               // 20s ~ 8s(細片慢、大片快)
-    var op    = 0.3 + depth * 0.55;            // 0.3 ~ 0.85(細片淡、大片清晰)
-
-    s.style.left = Math.random()*100 + 'vw';
-    s.style.fontSize = size + 'px';
-    s.style.opacity = op;
-    s.style.animationDuration = dur + 's';
-    s.style.animationDelay = (-Math.random()*dur) + 's';
-    s.style.filter = depth < 0.35 ? 'blur(0.6px)' : 'none';  // 遠景微微模糊
-    document.body.appendChild(s);
+  // 雪花(有景深)
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var flakes = ['❄','❅','❆'];
+    for(var i=0;i<17;i++){
+      var s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = flakes[i % 3];
+      var depth = Math.random();
+      var dur = 20 - depth * 12;
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = (8 + depth * 16) + 'px';
+      s.style.opacity = 0.3 + depth * 0.55;
+      s.style.animationDuration = dur + 's';
+      s.style.animationDelay = (-Math.random()*dur) + 's';
+      s.style.filter = depth < 0.35 ? 'blur(0.6px)' : 'none';
+      document.body.appendChild(s);
+    }
   }
-}
 })();
 </script>
 </body>
